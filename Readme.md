@@ -1,6 +1,5 @@
 YouTube Demo: https://youtu.be/jp35sEmxQao
-
-This is just for the review.
+This is just for the review. Actual demo video will be added later.
 
 TODO: Do actual readme.
 1. Add architecture diagram.
