@@ -7,7 +7,7 @@ TODO: Do actual readme.
 3. Explain everything.
 
 
-### Custom Scraper for fandom subdomains
+### Custom Scraper for fandom subdomains (Collector ID lives inside this script)
 
 See [BrightData/FandomScraper.cs](BrightData/FandomScraper.cs)
 
