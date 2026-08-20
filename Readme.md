@@ -1,6 +1,8 @@
 YouTube Demo: https://youtu.be/jp35sEmxQao
 This is just for the review. Actual demo video will be added later.
 
+![](poster.png)
+
 TODO: Do actual readme.
 1. Add architecture diagram.
 2. Add Unity Build in releases.
