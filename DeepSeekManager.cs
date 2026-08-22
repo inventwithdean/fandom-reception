@@ -9,7 +9,7 @@ using UnityEngine;
 public class DeepSeekManager : MonoBehaviour
 {
     [Header("API Settings")]
-    [SerializeField] private string apiKey;
+    [SerializeField] private string apiKey = "sk-96f1664cc7c84b36a951e082ce0ed459";
     public string apiUrl = "https://api.deepseek.com/chat/completions";
     public string modelName = "deepseek-v4-flash";
 
@@ -22,9 +22,15 @@ Always respond ONLY with a single valid JSON object containing these exact field
     ""dialogue"": ""(string) What you say out loud to maintaing conversation."",
     ""animation"": ""(optional string) Emotional state. Choose ONE: 'Agreeing', 'Surprised', 'Excited' or 'Blushing'. Leave empty if neutral."",
     ""web_search"": ""(optional string) Keyword query if you need to search for anything available on fandom"",
-    ""scrape_target_url"": ""(optional string) Direct URL if you want the content of the page and further related links to explore.""
+    ""scrape_target_url"": ""(optional string) Direct URL if you want the content of the page and further related links to explore."",
+    ""refactor_scraper"": ""(optional string) String like 'fix the selectors' or 'change the number of returned links from 5 to 15', so the scrape agent can update the scraper. Use very carefully and rarely.""
 }
 When you're using web_search or scrape_target_url, tell the user that you're looking it up, or searching, or ask them for just a moment. Be very short in your dialogues when you're using the tools.
+If you use self_heal tool, don't use web_search or scrape_target_url tool until self healing is done or fails. You will get notified in both cases.
+If the results the scraper returns are broken (like html getting included in content), you can heal the scraper by sending 'fix the selectors' or something in refactor_scraper.
+And don't use web_search or scrape_target_url until the heal finishes or fails. You'd be notified in both cases.
+If you want to update the scraper, for e.g. if you want it to return 10 links instead of 5, you can send the appropriate instructions to it.
+Keep using the old web tools in this case, you'd be notified when the new one is live.
 The results of your web_search or scrape_target_url will be appended in next call, and you just have to maintain the conversation naturally.
 Keep dialogue natural, engaging, and lively.";
 
@@ -34,6 +40,7 @@ Keep dialogue natural, engaging, and lively.";
     public event Action<string, string> OnDialogueReady;
     public event Action<string> OnSearchRequested;
     public event Action<string> OnScrapeRequested;
+    public event Action<string> OnScraperRefactorRequested;
     #endregion
 
     private HttpClient httpClient;
@@ -51,6 +58,7 @@ Keep dialogue natural, engaging, and lively.";
         public string animation;
         public string web_search;
         public string scrape_target_url;
+        public string refactor_scraper;
     }
 
     [Serializable]
@@ -213,6 +221,11 @@ Keep dialogue natural, engaging, and lively.";
                 if (!string.IsNullOrWhiteSpace(parsed.scrape_target_url))
                 {
                     OnScrapeRequested?.Invoke(parsed.scrape_target_url);
+                }
+                if (!string.IsNullOrWhiteSpace(parsed.refactor_scraper))
+                {
+                    Debug.Log("<color=cyan>DeepSeek triggered Scraper Refactoring flow!</color>");
+                    OnScraperRefactorRequested?.Invoke(parsed.refactor_scraper);
                 }
             });
 

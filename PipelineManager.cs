@@ -35,6 +35,7 @@ public class PipelineManager : MonoBehaviour
             llmManager.OnDialogueReady += HandleLLMDialogue;
             llmManager.OnSearchRequested += HandleSearchRequest;
             llmManager.OnScrapeRequested += HandleScrapeRequest;
+            llmManager.OnScraperRefactorRequested += HandleScraperRefactorRequest;
         }
         if (serpManager != null)
         {
@@ -43,6 +44,8 @@ public class PipelineManager : MonoBehaviour
         if (fandomScraper != null)
         {
             fandomScraper.OnScrapeComplete += HandleScrapeResults;
+            fandomScraper.OnScraperRefactorComplete += HandleSelfHealComplete;
+            fandomScraper.OnScraperRefactorError += HandleSelfHealError;
         }
     }
 
@@ -57,6 +60,7 @@ public class PipelineManager : MonoBehaviour
             llmManager.OnDialogueReady -= HandleLLMDialogue;
             llmManager.OnSearchRequested -= HandleSearchRequest;
             llmManager.OnScrapeRequested -= HandleScrapeRequest;
+            llmManager.OnScraperRefactorRequested -= HandleScraperRefactorRequest;
         }
         if (serpManager != null)
         {
@@ -65,6 +69,8 @@ public class PipelineManager : MonoBehaviour
         if (fandomScraper != null)
         {
             fandomScraper.OnScrapeComplete -= HandleScrapeResults;
+            fandomScraper.OnScraperRefactorComplete -= HandleSelfHealComplete;
+            fandomScraper.OnScraperRefactorError -= HandleSelfHealError;
         }
     }
 
@@ -88,7 +94,7 @@ public class PipelineManager : MonoBehaviour
         {
             DialogueItem nextItem = dialogueQueue.Dequeue();
             await ttsStreamer.WaitForSpeechToEndAsync();
-            
+
             ttsStreamer.Speak(nextItem.text);
             await Task.Delay(1800);
             if (animator != null && !string.IsNullOrWhiteSpace(nextItem.animationTrigger))
@@ -145,5 +151,20 @@ public class PipelineManager : MonoBehaviour
             truncated = truncated[..lastSpace];
         }
         return truncated + "...";
+    }
+
+    private void HandleScraperRefactorRequest(string instructions)
+    {
+        fandomScraper.StartScraperRefactor(instructions);
+    }
+
+    private void HandleSelfHealComplete(string status)
+    {
+        llmManager.InjectToolResult("SCRAPER_REFACTOR", $"Scraper Refactor was successful.\nMessage: {status}");
+    }
+
+    private void HandleSelfHealError(string err)
+    {
+        llmManager.InjectToolResult("SCRAPER_REFACTOR", $"Scraper Refactor failed.\nMessage: {err}");
     }
 }
