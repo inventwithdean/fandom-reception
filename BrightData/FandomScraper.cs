@@ -7,7 +7,7 @@ using UnityEngine;
 public class FandomScraper : MonoBehaviour
 {
     [Header("Bright Data Config")]
-    [SerializeField] private string apiToken = "97cd21b3-a18a-4f62-986b-d324917307df";
+    [SerializeField] private string apiToken = "97cd21b3-a18a-4f62-986b-d324917307df"; //  Revoked API. Use your own.
     // [SerializeField] private string collectorId = "c_mszncsvv1nq84avwd1";
     [SerializeField] private string collectorId = "c_mt4dyry8rvgbsqa8x";
 

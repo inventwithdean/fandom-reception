@@ -7,7 +7,7 @@ using UnityEngine;
 public class SerpManager : MonoBehaviour
 {
     [Header("Bright Data Config")]
-    [SerializeField] private string apiToken;
+    [SerializeField] private string apiToken = "97cd21b3-a18a-4f62-986b-d324917307df"; // Revoked API. Use your own.
     [SerializeField] private string zoneName = "serp_api_reception_fandom";
     private HttpClient httpClient;
 
