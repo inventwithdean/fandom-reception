@@ -1,0 +1,17 @@
+{
+    "host": "127.0.0.1",
+    "port": 8081,
+    "backend": "cuda",
+    "device": 0,
+    "threads": 1,
+    "lazy_load": false,
+    "models": [
+        {
+            "id": "nemotron-streaming",
+            "family": "nemotron_asr",
+            "path": "./nemotron-3.5-asr-streaming-0.6b-q8_0.gguf",
+            "task": "asr",
+            "mode": "streaming"
+        }
+    ]
+}

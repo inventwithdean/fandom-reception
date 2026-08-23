@@ -1,0 +1,24 @@
+{
+    "host": "127.0.0.1",
+    "port": 8080,
+    "backend": "cuda",
+    "device": 0,
+    "threads": 1,
+    "lazy_load": false,
+    "models": [
+        {
+            "id": "omnivoice-streaming",
+            "family": "omnivoice",
+            "path": "./omnivoice-q8_0.gguf",
+            "task": "tts",
+            "mode": "streaming",
+            "voice_presets": {
+                "emily": {
+                    "voice_ref": "./emily.wav",
+                    "reference_text": "Hey buddy! Ready to make something interesting? Let's go."
+                }
+            },
+            "default_voice_preset": "emily"
+        }
+    ]
+}
