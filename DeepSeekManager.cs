@@ -9,7 +9,7 @@ using UnityEngine;
 public class DeepSeekManager : MonoBehaviour
 {
     [Header("API Settings")]
-    [SerializeField] private string apiKey = "sk-96f1664cc7c84b36a951e082ce0ed459"; // Revoked API. Use your own.
+    private string apiKey;
     public string apiUrl = "https://api.deepseek.com/chat/completions";
     public string modelName = "deepseek-v4-flash";
 
@@ -108,6 +108,7 @@ Keep dialogue natural, engaging, and lively.";
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        apiKey = Environment.GetEnvironmentVariable("DEEPSEEK_API_KEY");
         httpClient = new HttpClient();
         httpClient.DefaultRequestHeaders.Add("Authorization", $"Bearer {apiKey}");
 

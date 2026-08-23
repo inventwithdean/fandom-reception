@@ -6,10 +6,9 @@ using UnityEngine;
 
 public class FandomScraper : MonoBehaviour
 {
-    [Header("Bright Data Config")]
-    [SerializeField] private string apiToken = "97cd21b3-a18a-4f62-986b-d324917307df"; //  Revoked API. Use your own.
+    private string apiToken;
     // [SerializeField] private string collectorId = "c_mszncsvv1nq84avwd1";
-    [SerializeField] private string collectorId = "c_mt4dyry8rvgbsqa8x";
+    private string collectorId;
 
     private HttpClient httpClient;
 
@@ -68,6 +67,9 @@ public class FandomScraper : MonoBehaviour
 
     void Start()
     {
+        apiToken = Environment.GetEnvironmentVariable("BRIGHTDATA_API_KEY");
+        collectorId = Environment.GetEnvironmentVariable("BRIGHTDATA_COLLECTOR_ID");
+        
         httpClient = new HttpClient();
         httpClient.DefaultRequestHeaders.Add("Authorization", $"Bearer {apiToken}");
 

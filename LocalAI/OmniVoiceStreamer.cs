@@ -82,6 +82,8 @@ public class OmniVoiceStreamer : MonoBehaviour
         audioSource.loop = true;
         audioSource.Play();
 
+        // Speak("Wait. What the fuck was that? Is that...Is that soldier boy?");
+        // Speak("You hit the nail on the head! The issue is exactly how OnAudioFilterRead interacts with Unity's audio engine. When you use OnAudioFilterRead, you are injecting audio directly into Unity's master DSP (Digital Signal Processing) pipeline. This pipeline runs at the project's global sample rate—usually 48000 Hz or 44100 Hz (AudioSettings.outputSampleRate). Because OmniVoice gives you 24000 Hz audio, and you are feeding it directly into a 48000 Hz pipeline one sample at a time, Unity consumes the audio twice as fast. This results in the voice playing at double speed and pitching up an entire octave.");
     }
 
     public void Speak(string text)
