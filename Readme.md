@@ -59,7 +59,7 @@ BRIGHTDATA_ZONE_NAME=brightdata_serp_zone
 
 ### 4. Launch
 1. Verify both audio.cpp servers are running.
-2. Launch FandomHotel.exe
+2. Launch `ScrapeVerseTV.exe`
 3. Press and Hold V to speak into your microphone. Release to complete your query and trigger the agent.
 
 ---
@@ -69,11 +69,32 @@ BRIGHTDATA_ZONE_NAME=brightdata_serp_zone
 TODO: Complete this table
 
 Model | Used For | On Device | License
+| --- | --- | --- | ---
+DeepSeek V4 Flash | Agent | ❌ | [MIT](https://choosealicense.com/licenses/mit/)
+Nemotron ASR 3.5 | STT | ✅ | [OpenMDW-1.1](https://openmdw.ai/license/1-1/)
+OmniVoice | TTS | ✅ | [CC-BY-NC](https://creativecommons.org/licenses/by-nc/4.0/deed.en)
 
+audio.cpp is licensed under [Apache 2.0](https://github.com/0xShug0/audio.cpp/blob/main/LICENSE)
 
 ## Operational Cost Breakdown
 
-TODO: Breakdown costs
+| Service | Pipeline Task | Pricing Metric | Estimated Cost Per Day*
+| -- | -- | -- | -- 
+DeepSeek V4 Flash | Reasoning, Agentic Conversation | $0.44/1M Input Tokens<br>$1.32/1M Output Tokens* | ~ **$0.45** <br>(~1M input tokens + ~50k output tokens)
+BrightData Scraper Studio | Custom Scraping | **$1.50**/1K page loads | ~**$0.18** (~130 searches)
+BrightData SerpAPI | Web Search | **$1.50**/1K requests | ~**$0.15** (~100 wiki page scrapes)
+Nemotron ASR 3.5 | Speech To Text | $0 (On Device) | **$0.00**
+OmniVoice | Text To Speech | $0 (On Device) | **$0.00**
+Total Daily Cost | Full Interactive Agent Pipeline | Pay-As-You-Go | ~**$0.80**/Day
+
+- Estimated Cost Per Day assumes usage of the services for ~6 hours.
+- Using DeepSeek API pricing at their peak hours. Off-peak hours are even cheaper.
+- BrightData's Pay As You Go tier is used.
+
+Sources:
+1. https://api-docs.deepseek.com/quick_start/pricing/
+2. https://brightdata.com/pricing/web-scraper/studio
+3. https://brightdata.com/pricing/serp
 
 ## Future vision
 
