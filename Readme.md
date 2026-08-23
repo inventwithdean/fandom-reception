@@ -49,7 +49,7 @@ In another terminal window:
 These will use Port 8080 and 8081. OmniVoice will use `emily.wav` for voice cloning. So make sure to put `emily.wav` inside the extracted audio.cpp folder.
 
 ### 3. Configure Game Environment Variables
-Download the game build from the Releases section. In the root game directory, create a .env file:
+Download the game build from the [Releases](https://github.com/inventwithdean/fandom-reception/releases/tag/v0.1.0) section. In the root game directory, create a .env file:
 
 ```
 DEEPSEEK_API_KEY=sk-your-deepseek-api-key
