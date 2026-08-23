@@ -3,6 +3,8 @@
 
 An end-to-end, multimodal autonomous agent pipeline integrated into **Unity**. By pairing local, quantized TTS and ASR models with cloud-based reasoning and real-time autonomous web scraping, this architecture enables game NPCs to browser the internet, look up lore, auto-refactor their own data extraction pipelines, and converse naturally in real time.
 
+YouTube Demo: https://youtu.be/IEWvGnK8H3Y
+
 ## The Paradigm Shift: Agentic Entertainment
 
 The multibillion-dollar interactive entertainment industry is moving away from static, tree-based dialogue toward fully agentic entertainment.
@@ -94,8 +96,21 @@ Sources:
 2. https://brightdata.com/pricing/web-scraper/studio
 3. https://brightdata.com/pricing/serp
 
-## Future vision
+## Future vision: The Era of Living Game Worlds
 
-TODO: Talk about future a bit.
+The convergence of low latency local edge models, autonomous agent orchestration, and realtime data access marks the beginning of a fundamental paradigm shift in video games.
 
+The Next-Gen NPC Lifecycle would contain (most probably):
+1. **Local ASR, and TTS models**: They are already very capable and efficient, hence production ready for getting used in games. Native C++ libraries like [ggml](https://github.com/ggml-org/ggml) and things like [audio.cpp](https://github.com/0xShug0/audio.cpp) which are built on top of ggml can be natively embedded in Game Engines, like Unreal Engine, as it uses C++.
+2. **Local Agentic LLMs** are getting improved as well, and they can be finetuned for specific game tasks, and could pack in as little as **2 billion** parameters, which would use just **1 GB VRAM** at **Q4** quantization. For instance, [Liquid AI](https://www.liquid.ai/) is heavily focused on SLMs right now.
+3. **Cross Platform Hardware Acceleration**: Vulkan is heavily used as a graphics backend for rendering, but recently it is competing with both CUDA and ROCm for edge inference as it supports almost every GPU, while CUDA is locked with NVIDIA and ROCm is locked with AMD GPUs. For example, ggml has a Vulkan backend, hence the engines built on top of it like llama.cpp.
+4. **Multimodality, Long Term Memory & Spatial Perception**: Integrating low-param Vision models will allow NPCs to actually interpret and act according to what's literally in front of them, and vector search engines along with graph databases would act as the hippocampus (which stores long-term memopries and spatial maps in the human brain). In game engines, we have the advantage of line tracing the environment directly as well, so that's an insane thing to combine with actual vision when needed.
+5. **Access to the structured real-world data**: BrightData enables us to create custom scrapers, and also edit the schema on demand when needed, that will enable agents to have access to the whole internet in structured format that is required for that specific game. 
 
+Examples:
+- a space station game having access to sites related to Space and Rockets, 
+- a horror game that has a companion agent that helps solve mysteries which has access to all the horror historical and lore sites.
+
+Possibilities are pretty much endless.
+
+The ultimate goal of this architecture isn't just to make NPCs smarter, it is to make game worlds feel genuinely alive. By combining local, hardware agnostic inference with autonomous tool-calling, we are moving away from rigid pre-scriped dialogue trees. The future of gaming lies in dynamic, unscripted ecosystem (where a major timeline plays out, but individual interactions aren't scripted), where every playthrough is uniquely shaped by real, spontaneous interactions.
