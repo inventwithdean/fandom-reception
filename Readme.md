@@ -19,7 +19,7 @@ Traditional NPCs rely on scripted branches that break immersion the moment a pla
 
 ### 1. Prerequisites
 - **NVIDIA GPU**: With at least 4 GB VRAM (ASR/TTS consumes ~2.5 GB) as audio.cpp uses CUDA. Vulkan backend will be added later, so it works on AMD, NVIDIA and Intel GPUs.
-- **Bright Data Account**: From [BrightData](https://www.brightdata.com). To get the API key. Remember to create a collector with the provided parser code. As you won't be able to use my collector_id as custom scrapers are private to their accounts.
+- **Bright Data Account**: From [BrightData](https://brightdata.com). To get the API key. Remember to create a collector with the provided parser code. As you won't be able to use my collector_id as custom scrapers are private to their accounts.
 - **DeepSeek API Key**: From the [DeepSeek Platform](https://platform.deepseek.com/usage). This project uses their latest DeepSeek V4 Flash model.
 
 ### 2. Configure Local Audio Inference (audio.cpp)
@@ -65,8 +65,6 @@ BRIGHTDATA_ZONE_NAME=brightdata_serp_zone
 ---
 
 ## Model Stack & Open Source Licenses
-
-TODO: Complete this table
 
 Model | Used For | On Device | License
 | --- | --- | --- | ---
